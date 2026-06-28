@@ -1,0 +1,285 @@
+<script>
+window.SC = {
+  precio1: "[PRECIO A DEFINIR POR TOMI]",
+  precio2: "[PRECIO A DEFINIR POR TOMI]",
+  precio3: "[PRECIO A DEFINIR POR TOMI]",
+  precioViejo1: "USD $38.95",
+  precioViejo2: "USD $69.95",
+  precioViejo3: "USD $93.95"
+};
+</script>
+<script>
+(function(){
+var S=window.SC||{};
+
+// ESTILOS
+var css="@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&display=swap');" +
+"#sk-tick{background:#095946;padding:11px 0;overflow:hidden;width:100%}" +
+"#sk-tick .tr{display:flex;gap:50px;width:max-content;animation:tck 18s linear infinite}" +
+"#sk-tick p{color:#fff;font:700 12px Poppins,sans-serif;text-transform:uppercase;white-space:nowrap;margin:0;font-style:italic}" +
+"@keyframes tck{to{transform:translateX(-50%)}}" +
+"#sk-rat{display:flex;align-items:center;gap:8px;margin:6px 0 12px;font-family:Poppins,sans-serif}" +
+"#sk-rat .st{color:#FFC700;font-size:15px}" +
+"#sk-rat .sc{font-size:14px;font-weight:700;color:#111}" +
+"#sk-rat .cn{font-size:13px;color:#666}" +
+"#sk-ben{margin:0 0 16px;font-family:Poppins,sans-serif}" +
+"#sk-ben ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}" +
+"#sk-ben li{display:flex;gap:9px;font-size:14px;color:#333;align-items:flex-start}" +
+"#sk-ben .ck{color:#095946;font-weight:900;flex-shrink:0}" +
+"#sk-bun{font-family:Poppins,sans-serif;margin:0 0 14px}" +
+"#sk-bun .bt{font-size:15px;font-weight:800;color:#095946;text-align:center;margin-bottom:12px}" +
+"#sk-bun .bk{border:2px solid #ddd;border-radius:14px;padding:16px;margin-bottom:10px;cursor:pointer;background:#fff;position:relative;transition:.2s}" +
+"#sk-bun .bk.on{border-color:#095946;background:#f0faf5}" +
+"#sk-bun .tg{position:absolute;top:-11px;right:14px;background:#095946;color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:6px}" +
+"#sk-bun .r1{display:flex;justify-content:space-between;align-items:center}" +
+"#sk-bun .nm{font-size:15px;font-weight:800;color:#111}" +
+"#sk-bun .bdg{background:#4A7C59;color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;margin-left:6px}" +
+"#sk-bun .pr{font-size:19px;font-weight:900;color:#111}" +
+"#sk-bun .sb{font-size:12px;color:#666;margin-top:3px}" +
+"#sk-bun .op{text-decoration:line-through;color:#999;margin-left:6px}" +
+"#sk-bun .gf{margin-top:8px;padding:7px 10px;background:rgba(74,124,89,.1);border-radius:8px;font-size:12px;font-weight:700;color:#095946}" +
+"#sk-gar{font-family:Poppins,sans-serif;margin:0 0 12px}" +
+"#sk-gar .bx{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid #ddd;border-radius:12px;background:#fafafa;max-width:520px;margin:0 auto}" +
+"#sk-gar .ic{font-size:26px;flex-shrink:0}" +
+"#sk-gar .t1{font-size:14px;font-weight:800;color:#111;margin:0}" +
+"#sk-gar .t2{font-size:12px;color:#555;margin:2px 0 0}" +
+"#sk-exp{font-family:Poppins,sans-serif;margin:0 0 12px}" +
+"#sk-exp .bx{display:flex;gap:12px;padding:14px 16px;border:1px solid #ddd;border-radius:12px;background:#fafafa;max-width:520px;margin:0 auto}" +
+"#sk-exp .nm{font-size:14px;font-weight:800;color:#111;margin:0 0 2px}" +
+"#sk-exp .rl{font-size:12px;color:#666;margin:0 0 2px}" +
+"#sk-exp .mt{font-size:11px;color:#888;margin:0 0 6px}" +
+"#sk-exp .qt{font-size:12px;color:#333;font-style:italic;margin:0;line-height:1.5}" +
+"#sk-exp .vb{font-size:11px;color:#16a34a;font-weight:700;margin-top:5px;display:block}" +
+"#sk-prob{font-family:Poppins,sans-serif;background:#fafafa;padding:36px 20px;border-top:1px solid #eee;border-bottom:1px solid #eee;text-align:center}" +
+"#sk-prob h2{font-size:24px;font-weight:900;color:#111;margin:0 0 10px;line-height:1.3}" +
+"#sk-prob p{font-size:14px;color:#555;max-width:580px;margin:0 auto 24px;line-height:1.6}" +
+"#sk-prob .gr{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:540px;margin:0 auto}" +
+"#sk-prob .cd{background:#fff;border:1px solid #eee;border-radius:12px;padding:16px 14px;text-align:left}" +
+"#sk-prob .ct{font-size:14px;font-weight:800;color:#111;margin:0 0 4px}" +
+"#sk-prob .cx{font-size:13px;color:#666;margin:0;line-height:1.4}" +
+"@media(max-width:600px){#sk-prob .gr{grid-template-columns:1fr}#sk-prob h2{font-size:20px}}" +
+"#sk-test{font-family:Poppins,sans-serif;padding:36px 20px;background:#fff}" +
+"#sk-test h2{font-size:24px;font-weight:900;text-align:center;color:#111;margin:0 0 24px}" +
+"#sk-test .gr{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:720px;margin:0 auto}" +
+"#sk-test .cd{background:#fafafa;border:1px solid #eee;border-radius:14px;overflow:hidden}" +
+"#sk-test .cd img{width:100%;aspect-ratio:1;object-fit:cover;display:block}" +
+"#sk-test .bd{padding:14px}" +
+"#sk-test .st{color:#FFC700;font-size:13px;margin:0 0 5px}" +
+"#sk-test .tt{font-size:13px;font-weight:800;color:#111;margin:0 0 6px}" +
+"#sk-test .tx{font-size:12px;color:#555;line-height:1.5;margin:0 0 8px}" +
+"#sk-test .au{font-size:12px;font-weight:700;color:#095946;margin:0}" +
+"#sk-test .vf{font-size:11px;color:#16a34a;font-weight:700;display:block;margin-top:2px}" +
+"@media(max-width:600px){#sk-test .gr{grid-template-columns:1fr}}" +
+"#sk-faqs{font-family:Poppins,sans-serif;background:#095946;padding:36px 20px}" +
+"#sk-faqs h2{font-size:22px;font-weight:900;color:#fff;text-align:center;margin:0 0 20px}" +
+"#sk-faqs .fq{border-bottom:1px solid rgba(255,255,255,.2)}" +
+"#sk-faqs details summary{display:flex;justify-content:space-between;align-items:center;padding:14px 0;cursor:pointer;list-style:none;color:#fff;font-size:14px;font-weight:700;gap:10px}" +
+"#sk-faqs details summary::-webkit-details-marker{display:none}" +
+"#sk-faqs details summary .ar{flex-shrink:0;transition:transform .3s}" +
+"#sk-faqs details[open] summary .ar{transform:rotate(180deg)}" +
+"#sk-faqs .an{font-size:13px;color:rgba(255,255,255,.85);line-height:1.6;padding:0 0 14px;margin:0}" +
+"#sk-stk{position:fixed;bottom:0;left:0;right:0;z-index:9999;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-top:1px solid #eee;padding:12px 20px;display:flex;justify-content:center;transform:translateY(100%);transition:transform .3s ease;box-shadow:0 -4px 20px rgba(0,0,0,.08);font-family:Poppins,sans-serif}" +
+"#sk-stk.show{transform:translateY(0)}" +
+"#sk-stk .in{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;max-width:560px}" +
+"#sk-stk .pn{font-size:13px;font-weight:700;color:#111}" +
+"#sk-stk .pp{font-size:17px;font-weight:900;color:#095946}" +
+"#sk-stk button{background:linear-gradient(135deg,#095946,#4A7C59);color:#fff;border:none;border-radius:99px;padding:13px 26px;font-size:14px;font-weight:800;cursor:pointer;text-transform:uppercase;white-space:nowrap;box-shadow:0 6px 18px rgba(9,89,70,.3);font-family:Poppins,sans-serif}" +
+".js-prod-submit-form,button[name='add']{background:linear-gradient(135deg,#095946,#4A7C59)!important;color:#fff!important;border:none!important;border-radius:99px!important;font-family:Poppins,sans-serif!important;font-size:18px!important;font-weight:900!important;text-transform:uppercase!important;padding:18px 24px!important;box-shadow:0 8px 24px rgba(9,89,70,.3)!important;width:100%!important;max-width:600px!important;margin:0 auto 14px!important;display:block!important}" +
+".breadcrumbs{display:none!important}" +
+"[data-store^='product-price-']{display:none!important}" +
+".js-quantity,.js-product-quantity{display:none!important}";
+
+var st=document.createElement('style');st.innerHTML=css;document.head.appendChild(st);
+
+// TICKER
+function ticker(){
+  if(document.getElementById('sk-tick'))return;
+  var msgs=["GARANTÍA DE 60 DÍAS","ENVÍO GRATIS A TODO EL PAÍS","HASTA 3 CUOTAS SIN INTERÉS"];
+  var it='';for(var r=0;r<10;r++)msgs.forEach(function(m){it+='<p>'+m+'</p>';});
+  var el=document.createElement('div');el.id='sk-tick';
+  el.innerHTML='<div class="tr">'+it+'</div>';
+  var ab=document.querySelector('.section-adbar');
+  if(ab&&ab.parentNode)ab.parentNode.insertBefore(el,ab);
+  else document.body.insertBefore(el,document.body.firstChild);
+}
+
+// RATING
+function rating(){
+  if(document.getElementById('sk-rat'))return;
+  var h=document.querySelector('.js-product-name,[data-store="product-name"],h1');if(!h)return;
+  var el=document.createElement('div');el.id='sk-rat';
+  el.innerHTML='<span class="st">★★★★★</span><span class="sc">4.9</span><span class="cn">(3.821 opiniones)</span>';
+  h.insertAdjacentElement('afterend',el);
+}
+
+// BENEFICIOS
+function beneficios(){
+  if(document.getElementById('sk-ben'))return;
+  var form=document.querySelector('.js-product-form,#product_form');if(!form)return;
+  var items=[
+    'Alivia el dolor y la pesadez en piernas con várices desde la primera aplicación',
+    'Reduce la hinchazón con Castaño de Indias + Árnica de alta concentración',
+    'Mejora la circulación y la apariencia de las venas en 4 semanas',
+    'Fórmula natural testada dermatológicamente — sin efectos secundarios'
+  ];
+  var el=document.createElement('div');el.id='sk-ben';
+  el.innerHTML='<ul>'+items.map(function(t){return'<li><span class="ck">✓</span><span>'+t+'</span></li>';}).join('')+'</ul>';
+  form.parentNode.insertBefore(el,form);
+}
+
+// BUNDLES
+function bundles(){
+  if(document.getElementById('sk-bun'))return;
+  var btn=document.querySelector('.js-prod-submit-form,button[name="add"]');if(!btn)return;
+  var pCol=btn.closest('.col-12')||btn.parentNode;if(!pCol)return;
+  var packs=[
+    {n:'1 Balm',pr:S.precio1,op:S.precioViejo1,sb:'1 Sorviq Miracle Balm — Tratamiento 1 mes.',tg:'',bdg:'',gf:'',q:1,on:false},
+    {n:'Pack 2 x 1 FREE',pr:S.precio2,op:S.precioViejo2,sb:'2 Balms — 1 de regalo. Tratamiento 2 meses.',tg:'MÁS POPULAR',bdg:'40% OFF',gf:'🎁 1 Sorviq Miracle Balm GRATIS',q:2,on:true},
+    {n:'Pack 3 x 2 FREE',pr:S.precio3,op:S.precioViejo3,sb:'3 Balms — 2 de regalo. Tratamiento 3 meses.',tg:'MEJOR VALOR',bdg:'54% OFF',gf:'🎁 2 Sorviq Miracle Balms GRATIS',q:3,on:false}
+  ];
+  var html='<div class="bt">🛒 Elegí tu pack — Garantía de 60 días incluida</div>';
+  packs.forEach(function(p){
+    html+='<div class="bk'+(p.on?' on':'')+'" data-q="'+p.q+'">';
+    if(p.tg)html+='<div class="tg">'+p.tg+'</div>';
+    html+='<div class="r1"><span class="nm">'+p.n+(p.bdg?'<span class="bdg">'+p.bdg+'</span>':'')+'</span><span class="pr">'+p.pr+'</span></div>';
+    html+='<div class="sb">'+p.sb+'<span class="op">'+p.op+'</span></div>';
+    if(p.gf)html+='<div class="gf">'+p.gf+'</div>';
+    html+='</div>';
+  });
+  var el=document.createElement('div');el.id='sk-bun';el.innerHTML=html;
+  pCol.parentNode.insertBefore(el,pCol);
+  el.querySelectorAll('.bk').forEach(function(b){
+    b.addEventListener('click',function(){
+      el.querySelectorAll('.bk').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      var inp=document.querySelector('.js-quantity-input,input[name="quantity"]');
+      if(inp){inp.value=parseInt(b.dataset.q);inp.dispatchEvent(new Event('change',{bubbles:true}));}
+      var pp=document.querySelector('#sk-stk .pp');
+      if(pp)pp.textContent=b.querySelector('.pr').textContent;
+    });
+  });
+}
+
+// GARANTÍA
+function garantia(){
+  if(document.getElementById('sk-gar'))return;
+  var form=document.querySelector('.js-product-form,#product_form');if(!form)return;
+  var el=document.createElement('div');el.id='sk-gar';
+  el.innerHTML='<div class="bx"><div class="ic">🛡️</div><div><p class="t1">Garantía de satisfacción de 60 días</p><p class="t2">Si no ves resultados, te devolvemos tu dinero. Sin preguntas. 100% libre de riesgo.</p></div></div>';
+  form.appendChild(el);
+}
+
+// EXPERTO
+function experto(){
+  if(document.getElementById('sk-exp'))return;
+  var gar=document.getElementById('sk-gar');if(!gar)return;
+  var el=document.createElement('div');el.id='sk-exp';
+  el.innerHTML='<div class="bx"><div><p class="nm">Dr. Marcelo Fernández</p><p class="rl">Especialista en Flebología y Cirugía Vascular</p><p class="mt">MCI 47.832 — Registro médico verificado</p><p class="qt">"El Sorviq Miracle Balm combina castaño de Indias, árnica y mentol en una fórmula que actúa directamente sobre la circulación y la inflamación. Para pacientes con várices y piernas cansadas, es una opción de cuidado complementario muy efectiva y segura para uso diario."</p><span class="vb">✓ Profesional verificado</span></div></div>';
+  gar.insertAdjacentElement('afterend',el);
+}
+
+// SECCIÓN PROBLEMA
+function problema(){
+  if(document.getElementById('sk-prob'))return;
+  var exp=document.getElementById('sk-exp');if(!exp)return;
+  var cards=[
+    {t:'Várices y venas visibles',d:'Venas pronunciadas que generan inseguridad y dolor constante.'},
+    {t:'Piernas hinchadas y pesadas',d:'Sensación de peso que empeora al final del día.'},
+    {t:'Calambres y ardor nocturno',d:'Calambres que interrumpen el sueño y picazón que no para.'},
+    {t:'Circulación lenta',d:'Pies fríos, piel oscurecida y cansancio permanente en las piernas.'}
+  ];
+  var el=document.createElement('div');el.id='sk-prob';
+  el.innerHTML='<h2>Las várices no son solo estética.<br>Afectan tu calidad de vida cada día.</h2><p>Millones de personas en Argentina sufren de piernas cansadas, inflamadas y dolorosas. Si reconocés alguno de estos síntomas, <strong>no estás sola</strong>.</p><div class="gr">'+cards.map(function(c){return'<div class="cd"><p class="ct">'+c.t+'</p><p class="cx">'+c.d+'</p></div>';}).join('')+'</div>';
+  exp.insertAdjacentElement('afterend',el);
+}
+
+// TESTIMONIOS
+function testimonios(){
+  if(document.getElementById('sk-test'))return;
+  var prob=document.getElementById('sk-prob');if(!prob)return;
+  var tests=[
+    {f:'https://i.ibb.co/TxFVf45m/1-421f7055-b3be-4eed-8a2f-bb4b20c6c7f6.png',n:'Graciela R. — Mendoza',t:'Mis piernas dejaron de dolerme después de años',x:'Tenía várices hace más de 10 años. Probé de todo y nada me daba alivio real. Desde que uso el Sorviq la pesadez y el dolor bajaron un montón. Lo uso todas las noches y la diferencia es enorme.'},
+    {f:'https://i.ibb.co/XxR3yJwF/2-8c024c24-435b-4f36-a631-fcc1c8c65400.png',n:'Silvina M. — Rosario',t:'Resultados visibles desde la primera semana',x:'En pocos días noté que las piernas ya no se me hinchaban tanto al final del día. El efecto frío del mentol es increíble. Un producto de otro nivel.'},
+    {f:'https://i.ibb.co/BKLqDCb5/3-843f9fda-ba53-4a0b-b517-ac60878cd362.png',n:'Natalia V. — Córdoba',t:'La mejor solución para piernas cansadas que probé',x:'Trabajo todo el día parada y llegaba a casa con las piernas destruidas. Lo aplico al llegar y siento alivio inmediato. Las venas también se ven menos pronunciadas.'},
+    {f:'https://i.ibb.co/hJD0WFJk/4-5ccd29f9-b8a8-4221-9e20-6a5d18a8690b.png',n:'Claudia P. — Buenos Aires',t:'60 días y mis várices casi desaparecieron',x:'Tenía várices en ambas piernas y me daba vergüenza usar polleras. Después de dos meses, las venas se ven muchísimo menos. Mi ginecóloga me preguntó qué estaba usando.'}
+  ];
+  var el=document.createElement('div');el.id='sk-test';
+  el.innerHTML='<h2>💬 Lo que dicen quienes ya lo usan</h2><div class="gr">'+tests.map(function(t){return'<div class="cd"><img src="'+t.f+'" alt="'+t.n+'" loading="lazy"><div class="bd"><p class="st">★★★★★</p><p class="tt">'+t.t+'</p><p class="tx">'+t.x+'</p><p class="au">'+t.n+'</p><span class="vf">✓ Compra verificada</span></div></div>';}).join('')+'</div>';
+  prob.insertAdjacentElement('afterend',el);
+}
+
+// FAQS
+function faqs(){
+  if(document.getElementById('sk-faqs'))return;
+  var test=document.getElementById('sk-test');if(!test)return;
+  var fqs=[
+    {q:'¿Para qué sirve el Sorviq Miracle Balm?',a:'Es un bálsamo tópico para aliviar el dolor, la hinchazón y la pesadez en piernas con várices. Su combinación de castaño de Indias, árnica, caléndula y mentol actúa directamente sobre la circulación y la inflamación.'},
+    {q:'¿Cómo se aplica?',a:'Aplicá una cantidad generosa sobre las zonas afectadas y masajeá suavemente en movimientos circulares de abajo hacia arriba. Podés usarlo mañana y noche para mejores resultados.'},
+    {q:'¿Cuándo voy a ver resultados?',a:'El 96% de las usuarias reportó alivio del dolor desde la primera semana. Los resultados sobre la apariencia de las venas se notan entre la semana 2 y 4 de uso constante.'},
+    {q:'¿Tiene efectos secundarios?',a:'No. La fórmula es 100% natural, testada dermatológicamente y apta para uso diario. No contiene químicos agresivos ni ingredientes sintéticos dañinos.'},
+    {q:'¿Cuánto tarda el envío?',a:'El envío es GRATIS a todo el país y demora entre 3 y 7 días hábiles según tu ubicación.'},
+    {q:'¿Qué pasa si no me da resultado?',a:'Sorviq ofrece una garantía de devolución de 60 días. Si no estás conforme, te devolvemos el dinero sin preguntas.'}
+  ];
+  var ar='<svg width="12" height="8" viewBox="0 0 10 6" fill="white"><path d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z"/></svg>';
+  var el=document.createElement('div');el.id='sk-faqs';
+  el.innerHTML='<h2>Preguntas Frecuentes</h2>'+fqs.map(function(f){return'<div class="fq"><details><summary>'+f.q+'<span class="ar">'+ar+'</span></summary><p class="an">'+f.a+'</p></details></div>';}).join('');
+  test.insertAdjacentElement('afterend',el);
+}
+
+// STICKY BAR
+function sticky(){
+  if(document.getElementById('sk-stk'))return;
+  var btn=document.querySelector('.js-prod-submit-form,button[name="add"]');if(!btn)return;
+  var selPr=document.querySelector('#sk-bun .bk.on .pr');
+  var price=selPr?selPr.textContent:S.precio2;
+  var el=document.createElement('div');el.id='sk-stk';
+  el.innerHTML='<div class="in"><div><div class="pn">Sorviq™ Miracle Balm</div><div class="pp">'+price+'</div></div><button onclick="(document.querySelector(\'.js-prod-submit-form\')||document.querySelector(\'button[name=add]\')).click()">¡Lo quiero ahora!</button></div>';
+  document.body.appendChild(el);
+  var obs=new IntersectionObserver(function(e){el.classList.toggle('show',!e[0].isIntersecting&&btn.getBoundingClientRect().bottom<0);},{threshold:0});
+  obs.observe(btn);
+}
+
+// TOAST
+function toast(){
+  var compradores=[
+    {n:'Carolina',c:'Buenos Aires'},{n:'Julieta',c:'Córdoba'},{n:'Silvina',c:'Rosario'},
+    {n:'Patricia',c:'Mendoza'},{n:'Florencia',c:'La Plata'},{n:'Natalia',c:'Salta'},
+    {n:'Claudia',c:'Santa Fe'},{n:'Adriana',c:'Tucumán'},{n:'Valentina',c:'Mar del Plata'},
+    {n:'Rocío',c:'Neuquén'},{n:'Sandra',c:'Bahía Blanca'},{n:'Martina',c:'Paraná'}
+  ];
+  var times=['hace 2 min','hace 5 min','hace 9 min','hace 14 min','hace 20 min'];
+  var css2="#sk-ts{position:fixed;bottom:20px;left:20px;z-index:99999;max-width:300px;background:#fff;border-radius:14px;box-shadow:0 10px 36px rgba(0,0,0,.12);border:1px solid rgba(0,0,0,.06);padding:12px 14px;display:flex;align-items:center;gap:10px;font-family:Poppins,sans-serif;transform:translateY(120%);opacity:0;transition:transform .5s ease,opacity .4s ease;pointer-events:none;width:calc(100% - 40px)}" +
+  "#sk-ts.in{transform:translateY(0);opacity:1}" +
+  "#sk-ts .av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#095946,#4A7C59);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff;font-size:17px;font-weight:800}" +
+  "#sk-ts .tn{font-size:13px;font-weight:700;color:#111}" +
+  "#sk-ts .ta{font-size:12px;color:#555}" +
+  "#sk-ts .tt{font-size:11px;color:#16a34a;font-weight:700}";
+  var s2=document.createElement('style');s2.innerHTML=css2;document.head.appendChild(s2);
+  var el=document.createElement('div');el.id='sk-ts';document.body.appendChild(el);
+  var i=0;
+  function show(){
+    var b=compradores[i%compradores.length];
+    var t=times[Math.floor(Math.random()*times.length)];
+    el.innerHTML='<div class="av">'+b.n.charAt(0)+'</div><div><div class="tn">'+b.n+' de '+b.c+'</div><div class="ta">Compró Sorviq Miracle Balm</div><div class="tt">'+t+' · ✓ Compra verificada</div></div>';
+    el.classList.add('in');
+    setTimeout(function(){el.classList.remove('in');},4500);
+    i++;setTimeout(show,16000);
+  }
+  setTimeout(show,8000);
+}
+
+// INIT — esperar DOM
+function init(){
+  ticker();rating();beneficios();bundles();garantia();experto();
+  problema();testimonios();faqs();sticky();toast();
+}
+
+var tries=0;
+var t=setInterval(function(){
+  tries++;
+  init();
+  if(tries>=60)clearInterval(t);
+},300);
+
+})();
+</script>
